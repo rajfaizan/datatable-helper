@@ -1,0 +1,18 @@
+{
+    "presets": [
+      [
+        "@babel/env",
+        {
+          "targets": {
+            "edge": "120",
+            "firefox": "123",
+            "chrome": "122",
+            "safari": "17.4"
+          },
+          "useBuiltIns": "usage",
+          "corejs": "3.36.0"
+        }
+      ]
+    ]
+  }
+  

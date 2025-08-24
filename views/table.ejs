@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Table</title>
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- DataTables CSS & JS CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"
+    />
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  </head>
+  <body>
+    <h1>User List</h1>
+    <table id="userTable" class="display" style="width: 100%">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data will be populated by DataTables -->
+      </tbody>
+    </table>
+    <script>
+      $(document).ready(function () {
+        $("#userTable").DataTable({
+          processing: true,
+          serverSide: true,
+          ajax: {
+            url: "/get",
+            type: "GET",
+            dataSrc: "",
+          },
+          columns: [{ data: "id" }, { data: "name" }, { data: "email" }],
+          pageLength: 10,
+          lengthMenu: [
+            [10, 25, 50, 100],
+            [10, 25, 50, 100],
+          ],
+          order: [[0, "desc"]],
+        });
+      });
+    </script>
+  </body>
+</html>
